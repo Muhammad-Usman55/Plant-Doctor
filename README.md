@@ -148,6 +148,17 @@ POST /predict
 }
 ```
 
+## API Smoke Test
+
+With the backend running at `http://localhost:8000`, open a second terminal in the repository root (using the same Python environment):
+
+```bash
+python -m pip install requests
+python backend/test_api.py
+```
+
+The script generates a random RGB image, uploads it to `/predict`, and prints the response and a basic check for the `class` and `confidence` fields. It verifies connectivity and response structure only; it does not measure model accuracy or confirm that the real model loaded. Inspect `mock` in the response before interpreting any prediction.
+
 ## 📁 Project Structure
 
 ```
